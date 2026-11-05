@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store | XOffice</title>
+<meta name="description" content="Lo store XOffice: sedute, librerie e tavoli dei grandi marchi del design.">
+<link rel="icon" href="img/xo-sigla.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>/* Banner cookie iubenda (stessa configurazione del vecchio sito). In locale (file://) il consenso non viene ricordato, quindi si carica solo online, oppure aggiungendo ?cookie=1 all'indirizzo per provarlo. */
+if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search)) { var _s = document.createElement('script'); _s.src = 'https://embeds.iubenda.com/widgets/6ff2164c-e55e-41f3-b594-afacf58d7768.js'; document.head.appendChild(_s); }</script>
+</head>
+<body data-page="store">
+<main id="top">
+
+<section class="phero" aria-labelledby="h-s">
+  <div class="wrap">
+    <span class="tag rv">Store</span>
+    <h1 id="h-s" class="cond h1" style="margin-top:18px" data-split>Design <span class="it">da portare a casa.</span></h1>
+    <div class="row">
+      <p class="rv">Soluzioni di stile e ambientazioni ricercate: una selezione di prodotti iconici utilizzati per realizzare i progetti XOffice.</p>
+      <div class="filters rv" id="sf" role="group" aria-label="Categorie"></div>
+    </div>
+  </div>
+</section>
+<section style="padding-bottom:clamp(60px,8vw,110px)">
+  <div class="wrap">
+    <div class="pgrid" id="sg"></div>
+    <div class="perks rv" style="margin-top:clamp(40px,6vw,80px)">
+      <div><b>Spedizione gratuita</b>In Italia per ordini da € 195,00.</div>
+      <div><b>Consegna 3–5 giorni</b>Lavorativi, per i prodotti disponibili.</div>
+      <div><b>Reso entro 14 giorni</b>Per i prodotti non personalizzati.</div>
+    </div>
+  </div>
+</section>
+<section class="band" aria-labelledby="h-sb">
+  <div class="frame clip" style="min-height:min(70vh,640px)">
+    <div class="media" data-par="0.1"><img src="img/st-2.jpg" alt="" loading="lazy"></div>
+    <div class="in">
+      <h2 id="h-sb" class="cond" data-split>Arredi <span class="it">su misura.</span></h2>
+      <div class="side"><p>Cerchi un prodotto che non trovi nello store, o una fornitura per un intero ufficio? Lo selezioniamo per te tra i nostri marchi partner.</p><a class="pill pill--paper" href="contatti.html" data-mag>Chiedi una proposta <span class="ar">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-bottom:0" aria-labelledby="h-par">
+  <div class="wrap sec-head">
+    <h2 id="h-par" class="cond h2" data-split>Partnership d'eccellenza, <span class="it">firme d'autore.</span></h2>
+    <p class="rv">Per ogni ambiente selezioniamo le soluzioni dei marchi più importanti del design internazionale.</p>
+  </div>
+  <div class="logos" aria-label="Marchi partner"><div class="track" data-dir="r" data-partners></div></div>
+</section>
+<div style="height:clamp(80px,10vw,140px)"></div>
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var X=XO,sp=new URLSearchParams(location.search),cur=sp.get('cat')||(sp.get('vista')==='nuovi'?'nuovi':'tutti');
+  var cats=[['tutti','Tutti'],['sedute','Sedute'],['librerie','Librerie'],['tavoli','Tavoli'],['nuovi','Nuovi arrivi']];
+  var f=document.getElementById('sf'),g=document.getElementById('sg');
+  function count(k){return X.products.filter(function(p){return k==='tutti'||(k==='nuovi'?p.isNew:p.cat===k)}).length}
+  f.innerHTML=cats.map(function(c){return '<button type="button" data-k="'+c[0]+'" aria-pressed="'+(c[0]===cur)+'">'+c[1]+'<sup>'+count(c[0])+'</sup></button>'}).join('');
+  function draw(){var l=X.products.filter(function(p){return cur==='tutti'||(cur==='nuovi'?p.isNew:p.cat===cur)});g.innerHTML=l.length?l.map(X.productCard).join(''):'<p class="muted">Nessun prodotto in questa categoria.</p>';X.reveal(g)}
+  f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=b.getAttribute('data-k');[].forEach.call(f.children,function(x){x.setAttribute('aria-pressed',x===b)});history.replaceState(null,'',cur==='tutti'?'store.html':(cur==='nuovi'?'store.html?vista=nuovi':'store.html?cat='+cur));draw()});
+  draw();
+})();
+</script>
+<script>XO.start();</script>
+</body>
+</html>

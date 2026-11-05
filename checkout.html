@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout | Store | XOffice</title>
+<meta name="description" content="Checkout dello store XOffice.">
+<link rel="icon" href="img/xo-sigla.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>/* Banner cookie iubenda (stessa configurazione del vecchio sito). In locale (file://) il consenso non viene ricordato, quindi si carica solo online, oppure aggiungendo ?cookie=1 all'indirizzo per provarlo. */
+if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search)) { var _s = document.createElement('script'); _s.src = 'https://embeds.iubenda.com/widgets/6ff2164c-e55e-41f3-b594-afacf58d7768.js'; document.head.appendChild(_s); }</script>
+</head>
+<body data-page="checkout">
+<main id="top">
+
+<section class="phero" aria-labelledby="h-ck" style="padding-bottom:30px"><div class="wrap">
+  <h1 id="h-ck" class="cond h1" data-split>Checkout</h1>
+</div></section>
+<section style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap co">
+  <form class="f light" id="ckf" novalidate>
+    <div class="steps" aria-hidden="true"><span class="on">1 · Dati</span><span class="on">2 · Consegna</span><span>3 · Pagamento</span></div>
+    <div class="box-w rv">
+      <h2 class="cond">Dati <span class="it">di contatto</span></h2>
+      <div class="f2"><div class="field"><label for="k-n">Nome</label><input id="k-n" autocomplete="given-name" required></div><div class="field"><label for="k-c">Cognome</label><input id="k-c" autocomplete="family-name" required></div></div>
+      <div class="f2"><div class="field"><label for="k-e">Email</label><input id="k-e" type="email" autocomplete="email" required></div><div class="field"><label for="k-t">Telefono</label><input id="k-t" type="tel" autocomplete="tel" required></div></div>
+      <div class="field"><label for="k-a">Azienda (facoltativo)</label><input id="k-a" autocomplete="organization"></div>
+    </div>
+    <div class="box-w rv">
+      <h2 class="cond">Indirizzo <span class="it">di consegna</span></h2>
+      <div class="field"><label for="k-i">Indirizzo</label><input id="k-i" autocomplete="street-address" required></div>
+      <div class="f2"><div class="field"><label for="k-ci">Città</label><input id="k-ci" autocomplete="address-level2" required></div><div class="field"><label for="k-cap">CAP</label><input id="k-cap" autocomplete="postal-code" inputmode="numeric" required></div></div>
+      <div class="field"><label for="k-pa">Paese</label><select id="k-pa" autocomplete="country-name"><option>Italia</option><option>Altro paese (preventivo dedicato)</option></select></div>
+      <div class="field"><label for="k-no">Note per la consegna</label><textarea id="k-no" placeholder="Citofono, orari preferiti, referente per il ritiro…"></textarea></div>
+    </div>
+    <div class="box-w rv">
+      <h2 class="cond">Pagamento</h2>
+      <p class="muted">Il pagamento online va collegato al sistema dello store (per esempio Stripe o PayPal, già previsti dal sito attuale). Per ora l'ordine viene inviato come richiesta e ti ricontattiamo per il pagamento.</p>
+      <label class="consent"><input type="checkbox" id="k-ok" required><span>Ho letto i <a href="termini.html">termini e condizioni</a> e le condizioni di <a href="spedizioni.html">spedizione</a> e <a href="resi.html">reso</a>.</span></label>
+      <label class="consent"><input type="checkbox" id="k-pv" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per gestire l'ordine.</span></label>
+      <div><button class="pill pill--ink" type="submit" data-mag>Invia l'ordine <span class="ar">→</span></button></div>
+    </div>
+  </form>
+  <aside class="sum rv" id="cks"></aside>
+</div></section>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var X=XO,s=document.getElementById('cks'),f=document.getElementById('ckf');
+  function draw(){var n=X.cart.count(),t=X.cart.total(),sh=X.cart.shipping(t);
+    s.innerHTML='<h2 class="cond" style="font-size:40px">Il tuo ordine</h2>'+(n?X.cart.items().map(function(i){var p=X.products.filter(function(x){return x.id===i.id})[0];return '<div class="row"><span>'+i.q+' × '+p.name+'</span><span>'+X.eur(p.price*i.q)+'</span></div>'}).join(''):'<p class="muted">Il carrello è vuoto. <a href="store.html">Vai allo store</a></p>')+'<div class="row"><span>Spedizione</span><span>'+(n?(sh?X.eur(sh):'Gratuita'):'—')+'</span></div><div class="row t"><span>Totale</span><span>'+X.eur(t+(n?sh:0))+'</span></div><a href="carrello.html" style="font-size:14px">Modifica il carrello</a>'}
+  document.addEventListener('cart:change',draw);draw();
+  f.addEventListener('submit',function(e){e.preventDefault();if(!X.cart.count()){X.toast('Il carrello è vuoto');return}if(!f.checkValidity()){f.reportValidity();return}
+    var v=function(i){return document.getElementById(i).value};
+    var body='Nuovo ordine dallo store\n\n'+X.cart.items().map(function(i){var p=X.products.filter(function(x){return x.id===i.id})[0];return i.q+' x '+p.name+' ('+p.brand+') - '+X.eur(p.price*i.q)}).join('\n')+'\n\nTotale: '+X.eur(X.cart.total()+X.cart.shipping(X.cart.total()))+'\n\n'+v('k-n')+' '+v('k-c')+'\n'+v('k-e')+' · '+v('k-t')+'\n'+v('k-a')+'\n'+v('k-i')+', '+v('k-cap')+' '+v('k-ci')+' ('+v('k-pa')+')\nNote: '+v('k-no');
+    location.href='mailto:commerciale@xoffice.it?subject='+encodeURIComponent('Ordine dallo store - '+v('k-n')+' '+v('k-c'))+'&body='+encodeURIComponent(body);
+    X.cart.clear();
+    document.querySelector('.co').innerHTML='<div class="box-w" style="grid-column:1/-1;text-align:center;justify-items:center;padding:clamp(40px,7vw,90px)"><span class="tag">Ordine inviato</span><h2 class="cond" style="font-size:clamp(50px,7vw,110px)">Grazie, <span class="it">'+v('k-n')+'.</span></h2><p class="muted" style="max-width:46ch">Si è aperta la tua email con l\'ordine già compilato: inviala e ti ricontatteremo per confermare disponibilità, tempi e pagamento.</p><a class="pill pill--ink" href="store.html">Torna allo store <span class="ar">→</span></a></div>';
+    scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+<script>XO.start();</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carrello | Store | XOffice</title>
+<meta name="description" content="Il carrello dello store XOffice.">
+<link rel="icon" href="img/xo-sigla.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>/* Banner cookie iubenda (stessa configurazione del vecchio sito). In locale (file://) il consenso non viene ricordato, quindi si carica solo online, oppure aggiungendo ?cookie=1 all'indirizzo per provarlo. */
+if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search)) { var _s = document.createElement('script'); _s.src = 'https://embeds.iubenda.com/widgets/6ff2164c-e55e-41f3-b594-afacf58d7768.js'; document.head.appendChild(_s); }</script>
+</head>
+<body data-page="carrello">
+<main id="top">
+
+<section class="phero" aria-labelledby="h-k"><div class="wrap">
+  <h1 id="h-k" class="cond h1" data-split>Il tuo <span class="it">carrello.</span></h1>
+</div></section>
+<section style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap co">
+  <div class="box-w rv"><div id="kl"></div></div>
+  <aside class="sum rv" id="ks"></aside>
+</div></section>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var X=XO,l=document.getElementById('kl'),s=document.getElementById('ks');
+  function draw(){var n=X.cart.count(),t=X.cart.total(),sh=X.cart.shipping(t);
+    l.innerHTML=n?X.cart.lines():'<div class="empty"><p>Il carrello è vuoto.</p><a class="pill pill--ink" href="store.html">Vai allo store <span class="ar">→</span></a></div>';
+    s.innerHTML='<h2 class="cond" style="font-size:40px">Riepilogo</h2><div class="row"><span>Subtotale</span><span>'+X.eur(t)+'</span></div><div class="row"><span>Spedizione (Italia)</span><span>'+(n?(sh?X.eur(sh):'Gratuita'):'—')+'</span></div><div class="row t"><span>Totale</span><span>'+X.eur(t+(n?sh:0))+'</span></div>'+(n&&t<195?'<p class="note" style="opacity:1;color:var(--smoke)">Ti mancano '+X.eur(195-t)+' per la spedizione gratuita.</p>':'')+'<a class="pill pill--ink" style="justify-content:center" href="checkout.html"'+(n?'':' aria-disabled="true" onclick="return false"')+'>Procedi al checkout <span class="ar">→</span></a><p class="note" style="opacity:1;color:var(--smoke)">Consegna a piano strada. Per l\'estero il costo è calcolato con preventivo.</p>'}
+  document.addEventListener('cart:change',draw);draw();
+})();
+</script>
+<script>XO.start();</script>
+</body>
+</html>

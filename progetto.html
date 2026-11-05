@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progetto | XOffice</title>
+<meta name="description" content="Un progetto XOffice.">
+<link rel="icon" href="img/xo-sigla.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>/* Banner cookie iubenda (stessa configurazione del vecchio sito). In locale (file://) il consenso non viene ricordato, quindi si carica solo online, oppure aggiungendo ?cookie=1 all'indirizzo per provarlo. */
+if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search)) { var _s = document.createElement('script'); _s.src = 'https://embeds.iubenda.com/widgets/6ff2164c-e55e-41f3-b594-afacf58d7768.js'; document.head.appendChild(_s); }</script>
+</head>
+<body data-page="progetto">
+<main id="top">
+
+<div id="pj"></div>
+
+<section class="cta" id="contatti" aria-labelledby="h-ct">
+  <div class="box">
+    <div>
+      <span class="tag">Contatti</span>
+      <h2 id="h-ct" class="cond" style="margin-top:18px" data-split>Parla <span class="it">con un esperto.</span></h2>
+      <p class="rv" style="margin-top:22px;max-width:42ch;opacity:.85">Rendiamo più chiara la tua visione, più funzionale il tuo spazio, più concreto il tuo progetto.</p>
+      <div class="info rv">
+        <a href="tel:+390650780120">(T) +39 06 5078 0120</a>
+        <a href="mailto:info@xoffice.it">(E) info@xoffice.it</a>
+        <a href="mailto:commerciale@xoffice.it">(E) commerciale@xoffice.it</a>
+        <span>(A) Via Baldovinetti 101, 00142 Roma</span>
+      </div>
+    </div>
+    <form class="f rv" data-mailto="Richiesta consulenza dal sito" novalidate>
+      <div class="f2">
+        <div class="field"><label for="c-nome">Nome</label><input id="c-nome" name="nome" data-l="Nome" autocomplete="name" required></div>
+        <div class="field"><label for="c-az">Azienda</label><input id="c-az" name="azienda" data-l="Azienda" autocomplete="organization"></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label for="c-em">Email</label><input id="c-em" name="email" type="email" data-l="Email" autocomplete="email" required></div>
+        <div class="field"><label for="c-tel">Telefono</label><input id="c-tel" name="tel" type="tel" data-l="Telefono" autocomplete="tel"></div>
+      </div>
+      <div class="field"><span class="lbl">Che tipo di progetto vuoi sviluppare?</span>
+        <div class="seg"><label><input type="radio" name="tipo" value="Pubblico" data-l="Tipo di progetto"><span>Pubblico</span></label><label><input type="radio" name="tipo" value="Privato" data-l="Tipo di progetto" checked><span>Privato</span></label></div>
+      </div>
+      <div class="field"><label for="c-msg">Descrivi la tua richiesta</label><textarea id="c-msg" name="msg" data-l="Richiesta" placeholder="Città, metri quadri, postazioni, tempi previsti"></textarea></div>
+      <label class="consent"><input type="checkbox" name="privacy" required data-l="Privacy" value="Ho letto l'informativa privacy"><span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per ricevere una risposta alla richiesta.</span></label>
+      <div><button class="pill pill--paper" type="submit" data-mag>Invia richiesta <span class="ar">→</span></button></div>
+      <p class="ok" hidden role="status">Si è aperta la tua email con la richiesta già compilata: invia il messaggio per completare.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var X=XO,id=new URLSearchParams(location.search).get('id'),ps=X.projects,i=0;
+  ps.forEach(function(p,k){if(p.id===id)i=k});
+  var p=ps[i],prev=ps[(i-1+ps.length)%ps.length],next=ps[(i+1)%ps.length];
+  document.title=p.name+' '+p.sub+' | Progetti | XOffice';
+  var g=[p.img].concat(p.gallery||[]);
+  var h='<section class="pj-hero"><div class="frame"><div class="media" data-par="0.12"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="in"><div class="phero" style="padding:0"><p class="crumb"><a href="progetti.html" style="color:#fff">Progetti</a><span style="color:#fff">/</span><span style="color:#fff">'+p.name+'</span></p></div><span class="tag">'+p.n+' · '+p.sector+'</span><h1 class="cond" data-split>'+p.name+' <span class="it">'+p.sub+'</span></h1></div></div></section>';
+  h+='<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="pj-meta rv"><div><b>Cliente</b><span>'+p.name+'</span></div><div><b>Luogo</b><span>'+p.place+'</span></div><div><b>Anno</b><span>'+(p.year||'—')+'</span></div><div><b>Ruolo XOffice</b><span>'+p.role+'</span></div></div></div></section>';
+  h+='<section class="sec"><div class="wrap pj-body"><p class="lead rv">'+p.lead+'</p><div class="txt rv">'+(p.text?'<p>'+p.text+'</p>':'')+
+     (p.also&&p.also.length?'<div><p class="tag" style="color:var(--ink);margin-bottom:10px">Altri interventi per lo stesso cliente</p><ul>'+p.also.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul></div>':'')+
+     '<p style="font-size:14px">Fonte: <a href="'+p.src+'" target="_blank" rel="noopener">scheda pubblica del progetto ↗</a></p><div><a class="pill pill--ink" href="contatti.html" data-mag>Hai un progetto simile? <span class="ar">→</span></a></div></div></div></section>';
+  if(g.length>1){h+='<section style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap"><div class="sec-head" style="margin-bottom:24px"><h2 class="cond" style="font-size:clamp(40px,5vw,76px)" data-split>Galleria <span class="it" style="font-size:.3em;vertical-align:.25em;margin-left:.2em;opacity:.6">'+(g.length)+' foto</span></h2><p class="rv">Clicca su una foto per vederla a schermo intero. Usa le frecce per scorrere.</p></div><div class="pgal">'+g.map(function(s,k){return '<button type="button" class="clip" data-g="'+k+'" data-cursor="Vedi" aria-label="Apri la foto '+(k+1)+'"><img loading="lazy" src="'+s.replace('cdn.archilovers.com/projects/','cdn.archilovers.com/projects/b_730_')+'" alt="'+p.name+', foto '+(k+1)+'"></button>'}).join('')+'</div></div></section>'}
+  h+='<section style="padding:10px"><div class="pj-nav"><a href="progetto.html?id='+prev.id+'" data-cursor="Prec."><img loading="lazy" src="'+prev.img+'" alt=""><small>← Progetto precedente</small><b>'+prev.name+'</b></a><a href="progetto.html?id='+next.id+'" data-cursor="Succ."><img loading="lazy" src="'+next.img+'" alt=""><small>Progetto successivo →</small><b>'+next.name+'</b></a></div></section><div style="height:clamp(60px,8vw,120px)"></div>';
+  document.getElementById('pj').innerHTML=h;
+  if(g.length>1){var op=X.lightbox(g,p.name+' '+p.sub);document.querySelector('.pgal').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(b)op(+b.getAttribute('data-g'))})}
+})();
+</script>
+<script>XO.start();</script>
+</body>
+</html>

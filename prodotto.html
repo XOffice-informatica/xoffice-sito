@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prodotto | Store | XOffice</title>
+<meta name="description" content="Scheda prodotto dello store XOffice.">
+<link rel="icon" href="img/xo-sigla.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>/* Banner cookie iubenda (stessa configurazione del vecchio sito). In locale (file://) il consenso non viene ricordato, quindi si carica solo online, oppure aggiungendo ?cookie=1 all'indirizzo per provarlo. */
+if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search)) { var _s = document.createElement('script'); _s.src = 'https://embeds.iubenda.com/widgets/6ff2164c-e55e-41f3-b594-afacf58d7768.js'; document.head.appendChild(_s); }</script>
+</head>
+<body data-page="prodotto">
+<main id="top">
+
+<div class="wrap" id="pd"></div>
+<section class="sec" aria-labelledby="h-rel"><div class="wrap"><div class="sec-head"><h2 id="h-rel" class="cond h2" data-split>Potrebbe <span class="it">interessarti.</span></h2><a class="pill pill--ghost rv" href="store.html">Tutto lo store <span class="ar">→</span></a></div><div class="pgrid" id="rel"></div></div></section>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var X=XO,id=new URLSearchParams(location.search).get('id'),p=X.products.filter(function(x){return x.id===id})[0]||X.products[0],q=1;
+  document.title=p.name+' | Store | XOffice';
+  var h='<section class="prod"><div class="gal rv"><div class="th">'+p.imgs.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-current="'+(i===0)+'" aria-label="Foto '+(i+1)+'"><img src="'+s+'" alt=""></button>'}).join('')+'</div><div class="main" data-cursor="Zoom"><img id="mi" src="'+p.imgs[0]+'" alt="'+p.name+'"></div></div>';
+  h+='<div class="info"><p class="crumb muted" style="font-size:13px"><a href="store.html" style="text-decoration:none">Store</a> / <a href="store.html?cat='+p.cat+'" style="text-decoration:none">'+p.catLabel+'</a></p><span class="tag">'+p.brand+'</span><h1 class="cond" data-split>'+p.name+' <span class="it">'+p.size+'</span></h1>';
+  h+='<p class="price">'+X.eur(p.price)+' <small style="font:500 14px var(--body);color:var(--smoke)">IVA inclusa</small></p><p class="desc">'+p.desc+'</p>';
+  h+='<p class="stock">Disponibilità su richiesta: ti confermiamo i tempi dopo l\'ordine.</p>';
+  h+='<div class="buy"><div class="qty"><button type="button" id="qm" aria-label="Diminuisci">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="Aumenta">+</button></div><button class="pill pill--ink" type="button" id="add" data-mag>Aggiungi al carrello <span class="ar">+</span></button></div>';
+  h+='<div class="acc">'+p.specs.map(function(s,i){return '<details'+(i===0?' open':'')+'><summary>'+s[0]+'</summary><div class="c"><span class="n">00'+(i+1)+'</span>'+s[1]+'</div></details>'}).join('')+'<details><summary>Spedizioni e resi</summary><div class="c">Spedizione gratuita in Italia per ordini da € 195,00, altrimenti € 15,00. Consegna a piano strada. Reso entro 14 giorni per i prodotti non personalizzati. <a href="spedizioni.html">Spedizioni</a> · <a href="resi.html">Resi</a></div></details></div>';
+  h+='<div class="perks"><div><b>Consulenza</b>Ti aiutiamo a scegliere finiture e quantità.</div><div><b>Contract</b>Forniture per interi uffici.</div><div><b>Originale</b>Prodotto dal marchio '+p.brand+'.</div></div></div></section>';
+  document.getElementById('pd').innerHTML=h;
+  var mi=document.getElementById('mi'),main=mi.parentNode;
+  document.querySelector('.th').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute('aria-current',x===b)});mi.style.opacity=0;setTimeout(function(){mi.src=p.imgs[+b.getAttribute('data-i')];mi.style.opacity=1},200)});
+  main.addEventListener('mousemove',function(e){var r=main.getBoundingClientRect();mi.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');mi.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%')});
+  var qv=document.getElementById('qv');
+  document.getElementById('qm').onclick=function(){q=Math.max(1,q-1);qv.textContent=q};
+  document.getElementById('qp').onclick=function(){q=Math.min(20,q+1);qv.textContent=q};
+  document.getElementById('add').onclick=function(){X.addToCart(p.id,q,this)};
+  document.getElementById('rel').innerHTML=X.products.filter(function(x){return x.id!==p.id}).map(X.productCard).join('');
+})();
+</script>
+<script>XO.start();</script>
+</body>
+</html>
