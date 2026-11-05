@@ -634,11 +634,11 @@ footer.ft{padding:clamp(56px,7vw,90px) 0 0;overflow:hidden}
 /* Banner cookie iubenda nello stile del sito */
 html body #iubenda-cs-banner{font-family:var(--body)!important;pointer-events:none!important}
 html body #iubenda-cs-banner.iubenda-cs-overlay:before{background:rgba(22,19,15,.35)!important}
-html body #iubenda-cs-banner .iubenda-cs-container{pointer-events:auto!important;max-width:470px!important;width:calc(100% - 24px)!important;margin:0 0 16px 16px!important;border-radius:var(--r)!important;overflow:hidden!important;box-shadow:0 30px 70px -20px rgba(22,19,15,.55)!important;animation:iubIn .7s var(--ease) both}
+html body #iubenda-cs-banner .iubenda-cs-container{pointer-events:auto!important;max-width:470px!important;width:calc(100% - 24px)!important;max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;margin:0 0 16px 16px!important;border-radius:var(--r)!important;overflow:hidden auto!important;box-shadow:0 30px 70px -20px rgba(22,19,15,.55)!important;animation:iubIn .7s var(--ease) both}
 @keyframes iubIn{from{opacity:0;transform:translateY(30px)}}
 html body #iubenda-cs-banner .iubenda-cs-content{background:var(--ink)!important;color:var(--paper)!important;font-family:var(--body)!important;border-radius:var(--r)!important;padding:0!important}
-html body #iubenda-cs-banner .iubenda-cs-rationale{padding:24px 24px 22px!important;margin:0!important;max-width:none!important}
-html body #iubenda-cs-banner .iubenda-banner-content{padding:0!important;margin:0!important;max-height:42vh!important;overflow:auto!important;font-family:var(--body)!important}
+html body #iubenda-cs-banner.iubenda-cs-default .iubenda-cs-rationale{width:100%!important;box-sizing:border-box!important;padding:24px 24px 22px!important;margin:0!important;max-width:none!important}
+html body #iubenda-cs-banner .iubenda-banner-content{padding:0!important;margin:0!important;max-height:none!important;overflow:visible!important;font-family:var(--body)!important}
 html body #iubenda-cs-banner #iubenda-cs-title{background:transparent!important;background-color:transparent!important;font-family:var(--display)!important;font-stretch:62%!important;font-weight:800!important;text-transform:uppercase!important;font-size:34px!important;line-height:.95!important;letter-spacing:-.01em!important;color:var(--paper)!important;margin:0 0 12px!important}
 html body #iubenda-cs-banner #iubenda-cs-paragraph,html body #iubenda-cs-banner #iubenda-cs-paragraph p{font-family:var(--body)!important;font-size:14px!important;line-height:1.55!important;color:#CFC6B8!important;margin:0 0 8px!important}
 html body #iubenda-cs-banner #iubenda-cs-paragraph a{color:var(--paper)!important;text-decoration:underline!important;text-underline-offset:3px!important;font-weight:600!important}
