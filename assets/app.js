@@ -22,7 +22,7 @@
   var NAV = [['index.html', 'Home', 'home'], ['about.html', 'About', 'about'], ['progetti.html', 'Progetti', 'progetti'], ['store.html', 'Store', 'store'], ['contatti.html', 'Contatti', 'contatti']];
   if (X.careers) NAV.splice(4, 0, ['lavora-con-noi.html', 'Lavora con noi', 'careers']);
   var SHEET = NAV;
-  var activeKey = { progetto: 'progetti', prodotto: 'store', carrello: 'store', checkout: 'store', spedizioni: 'store', resi: 'store' }[page] || page;
+  var activeKey = { progetto: 'progetti', prodotto: 'store', carrello: 'store', checkout: 'store', ordine: 'store', spedizioni: 'store', resi: 'store' }[page] || page;
   var hdr = D.createElement('header');
   hdr.className = 'nav';
   hdr.innerHTML =
@@ -87,16 +87,17 @@
 
   /* ---------- Carrello ---------- */
   var KEY = 'xo-cart';
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return W.__cart || []; } }
+  function clean(c) { return (Array.isArray(c) ? c : []).filter(function (i) { return i && Number.isInteger(i.q) && i.q > 0; }).map(function (i) { return { id: i.id, q: Math.min(i.q, X.shop.maxQty) }; }); }
+  function load() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(W.__cart); } }
   function save(c) { W.__cart = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} render(); }
   function prod(id) { return X.products.filter(function (p) { return p.id === id; })[0]; }
   X.cart = {
     items: function () { return load().filter(function (i) { return prod(i.id); }); },
-    add: function (id, q) { var c = load(), f = c.filter(function (i) { return i.id === id; })[0]; if (f) f.q += q; else c.push({ id: id, q: q }); save(c); },
-    set: function (id, q) { var c = load().map(function (i) { if (i.id === id) i.q = q; return i; }).filter(function (i) { return i.q > 0; }); save(c); },
+    add: function (id, q) { var c = load(), f = c.filter(function (i) { return i.id === id; })[0]; if (f) f.q = Math.min(f.q + q, X.shop.maxQty); else c.push({ id: id, q: Math.min(q, X.shop.maxQty) }); save(c); },
+    set: function (id, q) { var c = load().map(function (i) { if (i.id === id) i.q = Math.min(q, X.shop.maxQty); return i; }).filter(function (i) { return i.q > 0; }); save(c); },
     total: function () { return X.cart.items().reduce(function (s, i) { return s + prod(i.id).price * i.q; }, 0); },
     count: function () { return X.cart.items().reduce(function (s, i) { return s + i.q; }, 0); },
-    shipping: function (t) { return t === 0 ? 0 : t >= 195 ? 0 : 15; },
+    shipping: function (t) { return t === 0 || t >= X.shop.freeShippingFrom ? 0 : X.shop.shippingFlat; },
     clear: function () { save([]); }
   };
   var drawer = D.createElement('div');

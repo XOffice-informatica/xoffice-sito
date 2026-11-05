@@ -531,6 +531,7 @@ form.f{display:grid;gap:16px;min-width:0;align-content:start}
 .steps span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .box-w{background:var(--paper);border-radius:var(--r);padding:clamp(20px,3vw,36px);display:grid;gap:18px}
 .box-w h2{font-size:clamp(34px,3vw,48px)}
+fieldset.clean{border:0;margin:0;padding:0;min-width:0;display:grid;gap:18px}
 .light .field input,.light .field select,.light .field textarea{border-bottom-color:var(--line)}
 .light .field input:focus,.light .field textarea:focus{border-bottom-color:var(--ink)}
 

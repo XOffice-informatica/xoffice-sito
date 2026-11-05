@@ -13,3 +13,7 @@
 # Dipendenze e build (se in futuro verranno aggiunte)
 node_modules/
 dist/
+
+# File generati
+server/catalog.generated.mjs
+.netlify/
