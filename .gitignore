@@ -17,3 +17,6 @@ dist/
 # File generati
 server/catalog.generated.mjs
 .netlify/
+
+# Configurazione locale di Claude Code (anteprima)
+.claude/
