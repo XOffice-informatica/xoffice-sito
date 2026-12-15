@@ -22,25 +22,48 @@ if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search))
 <section style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap co">
   <form class="f light" id="ckf" novalidate>
     <div class="steps" aria-hidden="true"><span class="on">1 · Dati</span><span class="on">2 · Consegna</span><span>3 · Pagamento</span></div>
+    <p class="stop" id="ck-ann" hidden role="status">Pagamento annullato: non ti è stato addebitato nulla e il carrello è ancora qui.</p>
     <div class="box-w rv">
       <h2 class="cond">Dati <span class="it">di contatto</span></h2>
       <div class="f2"><div class="field"><label for="k-n">Nome</label><input id="k-n" autocomplete="given-name" required></div><div class="field"><label for="k-c">Cognome</label><input id="k-c" autocomplete="family-name" required></div></div>
-      <div class="f2"><div class="field"><label for="k-e">Email</label><input id="k-e" type="email" autocomplete="email" required></div><div class="field"><label for="k-t">Telefono</label><input id="k-t" type="tel" autocomplete="tel" required></div></div>
-      <div class="field"><label for="k-a">Azienda (facoltativo)</label><input id="k-a" autocomplete="organization"></div>
+      <div class="f2"><div class="field"><label for="k-e">Email</label><input id="k-e" type="email" autocomplete="email" required></div><div class="field"><label for="k-t">Telefono</label><input id="k-t" type="tel" autocomplete="tel" required pattern="\+?[0-9 \(\)\.\-]{6,25}" title="Solo numeri, per esempio +39 333 1234567"></div></div>
     </div>
     <div class="box-w rv">
       <h2 class="cond">Indirizzo <span class="it">di consegna</span></h2>
+      <div class="field"><label for="k-pa">Paese</label><select id="k-pa" autocomplete="country-name"><option value="IT">Italia</option><option value="ALTRO">Altro paese (preventivo dedicato)</option></select></div>
       <div class="field"><label for="k-i">Indirizzo</label><input id="k-i" autocomplete="street-address" required></div>
-      <div class="f2"><div class="field"><label for="k-ci">Città</label><input id="k-ci" autocomplete="address-level2" required></div><div class="field"><label for="k-cap">CAP</label><input id="k-cap" autocomplete="postal-code" inputmode="numeric" required></div></div>
-      <div class="field"><label for="k-pa">Paese</label><select id="k-pa" autocomplete="country-name"><option>Italia</option><option>Altro paese (preventivo dedicato)</option></select></div>
-      <div class="field"><label for="k-no">Note per la consegna</label><textarea id="k-no" placeholder="Citofono, orari preferiti, referente per il ritiro…"></textarea></div>
+      <div class="f2"><div class="field"><label for="k-ci">Città</label><input id="k-ci" autocomplete="address-level2" required></div><div class="field"><label for="k-cap">CAP</label><input id="k-cap" autocomplete="postal-code" required></div></div>
+      <fieldset class="clean" id="k-it"><div class="field"><label for="k-pr">Provincia (sigla)</label><input id="k-pr" autocomplete="address-level1" maxlength="2" required pattern="[A-Za-z]{2}" title="Due lettere, per esempio RM" placeholder="RM"></div></fieldset>
+      <div class="field"><label for="k-no">Note per la consegna</label><textarea id="k-no" maxlength="500" placeholder="Citofono, orari preferiti, referente per il ritiro…"></textarea></div>
     </div>
+    <fieldset class="clean" id="k-fatt">
+      <div class="box-w rv">
+        <h2 class="cond">Dati <span class="it">di fatturazione</span></h2>
+        <div class="field"><span class="lbl">Acquisti come</span>
+          <div class="seg"><label><input type="radio" name="tipo" value="privato" checked><span>Privato</span></label><label><input type="radio" name="tipo" value="azienda"><span>Azienda o professionista</span></label></div>
+        </div>
+        <div class="field"><label for="k-cf">Codice fiscale <span id="k-cf-opt">(facoltativo)</span></label><input id="k-cf" autocomplete="off" maxlength="16" pattern="[A-Za-z0-9]{16}|[0-9]{11}" title="16 caratteri, oppure 11 cifre per le aziende"></div>
+        <fieldset class="clean" id="k-az" disabled hidden>
+          <div class="field"><label for="k-a">Ragione sociale</label><input id="k-a" autocomplete="organization" required></div>
+          <div class="field"><label for="k-pi">Partita IVA</label><input id="k-pi" inputmode="numeric" maxlength="11" required pattern="[0-9]{11}" title="11 cifre"></div>
+          <div class="f2"><div class="field"><label for="k-sdi">Codice destinatario</label><input id="k-sdi" maxlength="7" pattern="[A-Za-z0-9]{7}" title="7 caratteri"></div><div class="field"><label for="k-pec">PEC</label><input id="k-pec" type="email"></div></div>
+          <p class="note">Basta uno dei due: codice destinatario oppure PEC.</p>
+        </fieldset>
+        <label class="consent"><input type="checkbox" id="k-same" checked><span>L'indirizzo di fatturazione è uguale a quello di consegna.</span></label>
+        <fieldset class="clean" id="k-bill" disabled hidden>
+          <div class="field"><label for="k-bi">Indirizzo di fatturazione</label><input id="k-bi" required></div>
+          <div class="f2"><div class="field"><label for="k-bci">Città</label><input id="k-bci" required></div><div class="field"><label for="k-bcap">CAP</label><input id="k-bcap" inputmode="numeric" maxlength="5" required pattern="[0-9]{5}" title="5 cifre"></div></div>
+          <div class="field"><label for="k-bpr">Provincia (sigla)</label><input id="k-bpr" maxlength="2" required pattern="[A-Za-z]{2}" title="Due lettere, per esempio RM"></div>
+        </fieldset>
+      </div>
+    </fieldset>
     <div class="box-w rv">
-      <h2 class="cond">Pagamento</h2>
-      <p class="muted">Il pagamento online va collegato al sistema dello store (per esempio Stripe o PayPal, già previsti dal sito attuale). Per ora l'ordine viene inviato come richiesta e ti ricontattiamo per il pagamento.</p>
+      <h2 class="cond" id="k-title">Pagamento</h2>
+      <p class="muted" id="k-intro">Paghi sulla pagina sicura di Stripe: i dati della carta non passano da questo sito. Dopo l'ordine ti confermiamo disponibilità e tempi di consegna.</p>
       <label class="consent"><input type="checkbox" id="k-ok" required><span>Ho letto i <a href="termini.html">termini e condizioni</a> e le condizioni di <a href="spedizioni.html">spedizione</a> e <a href="resi.html">reso</a>.</span></label>
       <label class="consent"><input type="checkbox" id="k-pv" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento al trattamento dei miei dati per gestire l'ordine.</span></label>
-      <div><button class="pill pill--ink" type="submit" data-mag>Invia l'ordine <span class="ar">→</span></button></div>
+      <p class="err" id="ck-err" role="alert"></p>
+      <div><button class="pill pill--ink" type="submit" id="k-go" data-mag><span id="k-go-t">Ordine con obbligo di pagare</span> <span class="ar">→</span></button></div>
     </div>
   </form>
   <aside class="sum rv" id="cks"></aside>
@@ -51,18 +74,45 @@ if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search))
 <script src="assets/app.js"></script>
 <script>
 (function(){
-  var X=XO,s=document.getElementById('cks'),f=document.getElementById('ckf');
-  function draw(){var n=X.cart.count(),t=X.cart.total(),sh=X.cart.shipping(t);
-    s.innerHTML='<h2 class="cond" style="font-size:40px">Il tuo ordine</h2>'+(n?X.cart.items().map(function(i){var p=X.products.filter(function(x){return x.id===i.id})[0];return '<div class="row"><span>'+i.q+' × '+p.name+'</span><span>'+X.eur(p.price*i.q)+'</span></div>'}).join(''):'<p class="muted">Il carrello è vuoto. <a href="store.html">Vai allo store</a></p>')+'<div class="row"><span>Spedizione</span><span>'+(n?(sh?X.eur(sh):'Gratuita'):'—')+'</span></div><div class="row t"><span>Totale</span><span>'+X.eur(t+(n?sh:0))+'</span></div><a href="carrello.html" style="font-size:14px">Modifica il carrello</a>'}
-  document.addEventListener('cart:change',draw);draw();
-  f.addEventListener('submit',function(e){e.preventDefault();if(!X.cart.count()){X.toast('Il carrello è vuoto');return}if(!f.checkValidity()){f.reportValidity();return}
-    var v=function(i){return document.getElementById(i).value};
-    var body='Nuovo ordine dallo store\n\n'+X.cart.items().map(function(i){var p=X.products.filter(function(x){return x.id===i.id})[0];return i.q+' x '+p.name+' ('+p.brand+') - '+X.eur(p.price*i.q)}).join('\n')+'\n\nTotale: '+X.eur(X.cart.total()+X.cart.shipping(X.cart.total()))+'\n\n'+v('k-n')+' '+v('k-c')+'\n'+v('k-e')+' · '+v('k-t')+'\n'+v('k-a')+'\n'+v('k-i')+', '+v('k-cap')+' '+v('k-ci')+' ('+v('k-pa')+')\nNote: '+v('k-no');
-    location.href='mailto:commerciale@xoffice.it?subject='+encodeURIComponent('Ordine dallo store - '+v('k-n')+' '+v('k-c'))+'&body='+encodeURIComponent(body);
-    X.cart.clear();
-    document.querySelector('.co').innerHTML='<div class="box-w" style="grid-column:1/-1;text-align:center;justify-items:center;padding:clamp(40px,7vw,90px)"><span class="tag">Ordine inviato</span><h2 class="cond" style="font-size:clamp(50px,7vw,110px)">Grazie, <span class="it">'+v('k-n')+'.</span></h2><p class="muted" style="max-width:46ch">Si è aperta la tua email con l\'ordine già compilato: inviala e ti ricontatteremo per confermare disponibilità, tempi e pagamento.</p><a class="pill pill--ink" href="store.html">Torna allo store <span class="ar">→</span></a></div>';
-    scrollTo({top:0,behavior:'smooth'});
+  var X=XO,s=document.getElementById('cks'),f=document.getElementById('ckf'),err=document.getElementById('ck-err'),go=document.getElementById('k-go');
+  var $=function(i){return document.getElementById(i)},v=function(i){return $(i).value.trim()};
+  var pa=$('k-pa'),same=$('k-same');
+  var abroad=function(){return pa.value!=='IT'};
+  var azienda=function(){return f.querySelector('input[name=tipo]:checked').value==='azienda'};
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+  function show(id,on){var e=$(id);e.disabled=!on;e.hidden=!on}
+  function draw(){var n=X.cart.count(),t=X.cart.total(),sh=X.cart.shipping(t),ab=abroad();
+    var rows=X.cart.items().map(function(i){var p=X.products.filter(function(x){return x.id===i.id})[0];return '<div class="row"><span>'+i.q+' × '+esc(p.name)+'</span><span>'+X.eur(p.price*i.q)+'</span></div>'}).join('');
+    s.innerHTML='<h2 class="cond" style="font-size:40px">Il tuo ordine</h2>'+(n?rows:'<p class="muted">Il carrello è vuoto. <a href="store.html">Vai allo store</a></p>')+'<div class="row"><span>Spedizione</span><span>'+(!n?'—':ab?'Da preventivo':sh?X.eur(sh):'Gratuita')+'</span></div><div class="row t"><span>'+(ab?'Totale prodotti':'Totale')+'</span><span>'+X.eur(t+(n&&!ab?sh:0))+'</span></div><a href="carrello.html" style="font-size:14px">Modifica il carrello</a>'}
+  function sync(){var ab=abroad();
+    show('k-it',!ab);show('k-fatt',!ab);show('k-az',!ab&&azienda());show('k-bill',!ab&&!same.checked);
+    var cap=$('k-cap');if(ab){cap.removeAttribute('pattern');cap.removeAttribute('maxlength');cap.title=''}else{cap.pattern='[0-9]{5}';cap.maxLength=5;cap.title='5 cifre'}
+    $('k-cf-opt').hidden=azienda();
+    $('k-title').textContent=ab?'Preventivo':'Pagamento';
+    $('k-intro').textContent=ab?'Per le consegne all’estero calcoliamo il costo di spedizione con un preventivo dedicato: nessun pagamento adesso.':'Paghi sulla pagina sicura di Stripe: i dati della carta non passano da questo sito. Dopo l’ordine ti confermiamo disponibilità e tempi di consegna.';
+    $('k-go-t').textContent=ab?'Richiedi un preventivo':'Ordine con obbligo di pagare';
+    err.textContent='';draw()}
+  f.addEventListener('change',function(e){if(e.target===pa||e.target===same||e.target.name==='tipo')sync()});
+  document.addEventListener('cart:change',draw);sync();
+  if(/[?&]annullato=1/.test(location.search))$('ck-ann').hidden=false;
+  function quote(){var body='Richiesta di preventivo per spedizione all’estero\n\n'+X.cart.items().map(function(i){var p=X.products.filter(function(x){return x.id===i.id})[0];return i.q+' x '+p.name+' ('+p.brand+') - '+X.eur(p.price*i.q)}).join('\n')+'\n\nTotale prodotti: '+X.eur(X.cart.total())+'\n\n'+v('k-n')+' '+v('k-c')+'\n'+v('k-e')+' · '+v('k-t')+'\n'+v('k-i')+', '+v('k-cap')+' '+v('k-ci')+'\nNote: '+v('k-no');
+    location.href='mailto:commerciale@xoffice.it?subject='+encodeURIComponent('Preventivo spedizione estero - '+v('k-n')+' '+v('k-c'))+'&body='+encodeURIComponent(body);
+    X.toast('Si è aperta la tua email: invia il messaggio per ricevere il preventivo.')}
+  function payload(){var ship={address:v('k-i'),zip:v('k-cap'),city:v('k-ci'),province:v('k-pr')};
+    return {cart:X.cart.items(),customerType:azienda()?'azienda':'privato',firstName:v('k-n'),lastName:v('k-c'),email:v('k-e'),phone:v('k-t'),country:'IT',notes:v('k-no'),taxCode:v('k-cf'),company:azienda()?v('k-a'):'',vatNumber:azienda()?v('k-pi'):'',sdi:azienda()?v('k-sdi'):'',pec:azienda()?v('k-pec'):'',shipping:ship,billingSame:same.checked,billing:same.checked?ship:{address:v('k-bi'),zip:v('k-bcap'),city:v('k-bci'),province:v('k-bpr')},termsAccepted:$('k-ok').checked,privacyAccepted:$('k-pv').checked}}
+  function busy(on){go.disabled=on;go.style.opacity=on?.6:'';$('k-go-t').textContent=on?'Attendi…':'Ordine con obbligo di pagare'}
+  f.addEventListener('submit',function(e){e.preventDefault();err.textContent='';
+    if(!X.cart.count()){X.toast('Il carrello è vuoto');return}
+    if(!f.checkValidity()){f.reportValidity();return}
+    if(abroad()){quote();return}
+    if(azienda()&&!v('k-sdi')&&!v('k-pec')){err.textContent='Inserisci il codice destinatario oppure la PEC.';$('k-sdi').focus();return}
+    busy(true);
+    fetch('/api/create-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())})
+      .then(function(r){return r.json().catch(function(){return {}})})
+      .then(function(d){if(d.url){location.href=d.url;return}throw new Error(d.error||'')})
+      .catch(function(x){busy(false);err.textContent=x.message&&!/fetch|network|load/i.test(x.message)?x.message:'Il pagamento non è disponibile in questo momento. Riprova tra poco o contattaci allo +39 06 5078 0120.'});
   });
+  addEventListener('pageshow',function(e){if(e.persisted)busy(false)});
 })();
 </script>
 <script>XO.start();</script>

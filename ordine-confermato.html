@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conferma ordine | Store | XOffice</title>
+<meta name="description" content="Conferma dell'ordine sullo store XOffice.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/xo-sigla.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script>/* Banner cookie iubenda (stessa configurazione del vecchio sito). In locale (file://) il consenso non viene ricordato, quindi si carica solo online, oppure aggiungendo ?cookie=1 all'indirizzo per provarlo. */
+if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search)) { var _s = document.createElement('script'); _s.src = 'https://embeds.iubenda.com/widgets/6ff2164c-e55e-41f3-b594-afacf58d7768.js'; document.head.appendChild(_s); }</script>
+</head>
+<body data-page="ordine">
+<main id="top">
+
+<section class="phero" aria-labelledby="h-or" style="padding-bottom:clamp(80px,10vw,140px)"><div class="wrap">
+  <span class="tag" id="or-tag">Ordine</span>
+  <h1 id="h-or" class="cond h1" style="margin-top:18px">Un <span class="it">momento…</span></h1>
+  <div class="row"><p id="or-msg" role="status" style="max-width:52ch">Stiamo verificando il pagamento con Stripe.</p></div>
+  <div style="margin-top:32px"><a class="pill pill--ink" id="or-go" href="store.html" hidden>Torna allo store <span class="ar">→</span></a></div>
+</div></section>
+
+</main>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var X=XO,h=document.getElementById('h-or'),m=document.getElementById('or-msg'),t=document.getElementById('or-tag'),go=document.getElementById('or-go');
+  var id=new URLSearchParams(location.search).get('session_id')||'',tries=0;
+  function show(tag,a,b,msg){t.textContent=tag;h.textContent=a+' ';var i=document.createElement('span');i.className='it';i.textContent=b;h.appendChild(i);m.textContent=msg;go.hidden=false}
+  function problem(){show('Ordine','Verifica','non riuscita.','Non siamo riusciti a controllare il pagamento. Prima di riprovare contattaci allo +39 06 5078 0120 o a commerciale@xoffice.it: se il pagamento è andato a buon fine riceverai comunque la conferma via email.')}
+  function check(){
+    fetch('/api/order-status?session_id='+encodeURIComponent(id)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+      if(d.paid){X.cart.clear();show('Ordine ricevuto · '+d.reference,'Grazie'+(d.firstName?',':''),(d.firstName||'')+'.','Abbiamo ricevuto il pagamento e ti abbiamo inviato la conferma via email. Ti contatteremo per confermare disponibilità e tempi di consegna.');return}
+      if(d.pending){show('Pagamento in attesa','Quasi','fatto.','Il pagamento è in lavorazione: riceverai un’email appena verrà confermato.');return}
+      if(++tries<4){setTimeout(check,1500);return}
+      show('Ordine','Pagamento','non completato.','Non risulta nessun pagamento per questo ordine: il carrello è ancora disponibile.');go.href='checkout.html';go.firstChild.textContent='Torna al checkout '}).catch(problem)}
+  if(id)check();else problem();
+})();
+</script>
+<script>XO.start();</script>
+</body>
+</html>

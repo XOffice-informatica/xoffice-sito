@@ -22,7 +22,7 @@
   var NAV = [['index.html', 'Home', 'home'], ['about.html', 'About', 'about'], ['progetti.html', 'Progetti', 'progetti'], ['store.html', 'Store', 'store'], ['contatti.html', 'Contatti', 'contatti']];
   if (X.careers) NAV.splice(4, 0, ['lavora-con-noi.html', 'Lavora con noi', 'careers']);
   var SHEET = NAV;
-  var activeKey = { progetto: 'progetti', prodotto: 'store', carrello: 'store', checkout: 'store', spedizioni: 'store', resi: 'store' }[page] || page;
+  var activeKey = { progetto: 'progetti', prodotto: 'store', carrello: 'store', checkout: 'store', ordine: 'store', spedizioni: 'store', resi: 'store' }[page] || page;
   var hdr = D.createElement('header');
   hdr.className = 'nav';
   hdr.innerHTML =
@@ -82,21 +82,22 @@
     '<div><h4>Contatti</h4><ul><li><a href="tel:+390650780120">+39 06 5078 0120</a></li><li><a href="mailto:info@xoffice.it">info@xoffice.it</a></li><li><a href="mailto:commerciale@xoffice.it">commerciale@xoffice.it</a></li><li>Via Baldovinetti 101, 00142 Roma</li></ul></div>' +
     '</div><div class="certs"><div class="ct"><b>Certificazioni</b><span>OHSAS 18001, ISO 14001:2015, ISO 9001:2015 e certificazione sulla parità di genere. Clicca su un marchio per aprire la certificazione.</span></div><div class="cert-map"><img loading="lazy" src="img/certificazioni.png" alt="Certificazioni OHSAS 18001, ISO 14001:2015, ISO 9001:2015 e parità di genere UNI/PdR 125:2022"><button type="button" data-cert="0" data-cursor="Apri" aria-label="Apri la certificazione OHSAS 18001"></button><button type="button" data-cert="1" data-cursor="Apri" aria-label="Apri la certificazione ISO 14001:2015"></button><button type="button" data-cert="2" data-cursor="Apri" aria-label="Apri la certificazione ISO 9001:2015"></button><button type="button" data-cert="3" data-cursor="Apri" aria-label="Apri la certificazione parità di genere UNI/PdR 125:2022"></button></div></div>' +
     '<p class="giant" aria-hidden="true">' + 'XOFFICE.'.split('').map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</p>' +
-    '<div class="legal"><span>© 2026 XOffice · P.IVA 10183221000</span><nav aria-label="Note legali"><a href="parita-di-genere.html">Politica parità di genere</a><a href="termini.html">Termini e condizioni</a><a href="privacy.html">Privacy Policy</a><a href="cookie.html">Cookie Policy</a><a href="#" class="iubenda-cs-preferences-link">Le tue preferenze relative alla privacy</a><a href="#" class="iubenda-cs-uspr-link">Notice at Collection</a></nav></div></div>';
+    '<div class="legal"><p class="co-data">© 2026 X&nbsp;Office&nbsp;S.r.l. · Via A. Baldovinetti 101, 00142 Roma · P.IVA&nbsp;IT10183221000 · C.F.&nbsp;10183221000 · REA&nbsp;RM&#8209;1215337 · Capitale sociale&nbsp;€&nbsp;50.000 · PEC&nbsp;<a href="mailto:xoffice@legalmail.it">xoffice@legalmail.it</a></p><nav aria-label="Note legali"><a href="parita-di-genere.html">Politica parità di genere</a><a href="termini.html">Termini e condizioni</a><a href="privacy.html">Privacy Policy</a><a href="cookie.html">Cookie Policy</a><a href="#" class="iubenda-cs-preferences-link">Le tue preferenze relative alla privacy</a><a href="#" class="iubenda-cs-uspr-link">Notice at Collection</a></nav></div></div>';
   D.body.appendChild(ft);
 
   /* ---------- Carrello ---------- */
   var KEY = 'xo-cart';
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return W.__cart || []; } }
+  function clean(c) { return (Array.isArray(c) ? c : []).filter(function (i) { return i && Number.isInteger(i.q) && i.q > 0; }).map(function (i) { return { id: i.id, q: Math.min(i.q, X.shop.maxQty) }; }); }
+  function load() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return clean(W.__cart); } }
   function save(c) { W.__cart = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} render(); }
   function prod(id) { return X.products.filter(function (p) { return p.id === id; })[0]; }
   X.cart = {
     items: function () { return load().filter(function (i) { return prod(i.id); }); },
-    add: function (id, q) { var c = load(), f = c.filter(function (i) { return i.id === id; })[0]; if (f) f.q += q; else c.push({ id: id, q: q }); save(c); },
-    set: function (id, q) { var c = load().map(function (i) { if (i.id === id) i.q = q; return i; }).filter(function (i) { return i.q > 0; }); save(c); },
+    add: function (id, q) { var c = load(), f = c.filter(function (i) { return i.id === id; })[0]; if (f) f.q = Math.min(f.q + q, X.shop.maxQty); else c.push({ id: id, q: Math.min(q, X.shop.maxQty) }); save(c); },
+    set: function (id, q) { var c = load().map(function (i) { if (i.id === id) i.q = Math.min(q, X.shop.maxQty); return i; }).filter(function (i) { return i.q > 0; }); save(c); },
     total: function () { return X.cart.items().reduce(function (s, i) { return s + prod(i.id).price * i.q; }, 0); },
     count: function () { return X.cart.items().reduce(function (s, i) { return s + i.q; }, 0); },
-    shipping: function (t) { return t === 0 ? 0 : t >= 195 ? 0 : 15; },
+    shipping: function (t) { return t === 0 || t >= X.shop.freeShippingFrom ? 0 : X.shop.shippingFlat; },
     clear: function () { save([]); }
   };
   var drawer = D.createElement('div');

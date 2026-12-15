@@ -531,6 +531,7 @@ form.f{display:grid;gap:16px;min-width:0;align-content:start}
 .steps span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .box-w{background:var(--paper);border-radius:var(--r);padding:clamp(20px,3vw,36px);display:grid;gap:18px}
 .box-w h2{font-size:clamp(34px,3vw,48px)}
+fieldset.clean{border:0;margin:0;padding:0;min-width:0;display:grid;gap:18px}
 .light .field input,.light .field select,.light .field textarea{border-bottom-color:var(--line)}
 .light .field input:focus,.light .field textarea:focus{border-bottom-color:var(--ink)}
 
@@ -564,6 +565,7 @@ footer.ft{padding:clamp(56px,7vw,90px) 0 0;overflow:hidden}
 .giant:hover span{transform:translateY(-.06em)}
 .giant span:nth-child(2){transition-delay:.03s}.giant span:nth-child(3){transition-delay:.06s}.giant span:nth-child(4){transition-delay:.09s}.giant span:nth-child(5){transition-delay:.12s}.giant span:nth-child(6){transition-delay:.15s}.giant span:nth-child(7){transition-delay:.18s}.giant span:nth-child(8){transition-delay:.21s}
 .legal{position:relative;z-index:3;background:var(--bone);margin-top:clamp(10px,2vw,24px);border-top:1px solid var(--line);padding-block:18px 28px;display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:13px;color:var(--smoke)}
+.legal .co-data{max-width:78ch;margin:0}
 .legal nav{display:flex;gap:16px;flex-wrap:wrap}
 .legal a{text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease),color .3s}.legal a:hover{color:var(--ink);background-size:100% 1px}
 .toast{position:fixed;left:50%;bottom:24px;z-index:95;transform:translate(-50%,200px);visibility:hidden;background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .5s var(--ease);display:flex;gap:14px;align-items:center}

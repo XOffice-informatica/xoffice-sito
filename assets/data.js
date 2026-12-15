@@ -14,6 +14,7 @@
 
   window.XO = {
     careers: CAREERS, jobsEmail: JOBS_EMAIL,
+    shop: { shippingFlat: 15, freeShippingFrom: 195, maxQty: 20 },
     cdn: CDN,
     video: {
       hero: { poster: 'img/xo-hero.jpg', mp4: 'https://cdn.prod.website-files.com/6a0c05f90da6def503ea5c31%2F6a17052acfcb6c4d6d9b2b5b_Video%20presentazione%20XOffice%20sito%20%281%29_mp4.mp4', webm: 'https://cdn.prod.website-files.com/6a0c05f90da6def503ea5c31%2F6a17052acfcb6c4d6d9b2b5b_Video%20presentazione%20XOffice%20sito%20%281%29_webm.webm' },
