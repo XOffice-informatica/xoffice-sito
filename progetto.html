@@ -59,7 +59,7 @@ if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search))
   var X=XO,id=new URLSearchParams(location.search).get('id'),ps=X.projects,i=0;
   ps.forEach(function(p,k){if(p.id===id)i=k});
   var p=ps[i],prev=ps[(i-1+ps.length)%ps.length],next=ps[(i+1)%ps.length];
-  document.title=p.name+' '+p.sub+' | Progetti | XOffice';
+  X.seo({title:p.name+' '+p.sub+' | Progetti | XOffice',description:p.lead,path:'progetto?id='+p.id,image:p.img});
   var g=[p.img].concat(p.gallery||[]);
   var h='<section class="pj-hero"><div class="frame"><div class="media" data-par="0.12"><img src="'+p.img+'" alt="'+p.name+'"></div><div class="in"><div class="phero" style="padding:0"><p class="crumb"><a href="progetti.html" style="color:#fff">Progetti</a><span style="color:#fff">/</span><span style="color:#fff">'+p.name+'</span></p></div><span class="tag">'+p.n+' · '+p.sector+'</span><h1 class="cond" data-split>'+p.name+' <span class="it">'+p.sub+'</span></h1></div></div></section>';
   h+='<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="pj-meta rv"><div><b>Cliente</b><span>'+p.name+'</span></div><div><b>Luogo</b><span>'+p.place+'</span></div><div><b>Anno</b><span>'+(p.year||'—')+'</span></div><div><b>Ruolo XOffice</b><span>'+p.role+'</span></div></div></div></section>';

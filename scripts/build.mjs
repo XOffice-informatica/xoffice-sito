@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { SITE, NOT_IN_SITEMAP, pagePath, addSeo } from './seo.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
@@ -9,7 +10,7 @@ const dist = path.join(root, 'dist');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
 for (const f of fs.readdirSync(root)) {
-  if (f.endsWith('.html')) fs.copyFileSync(path.join(root, f), path.join(dist, f));
+  if (f.endsWith('.html')) fs.writeFileSync(path.join(dist, f), addSeo(fs.readFileSync(path.join(root, f), 'utf8'), f.slice(0, -5)));
 }
 for (const d of ['assets', 'img']) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
 
@@ -24,11 +25,9 @@ fs.writeFileSync(
   path.join(root, 'server/catalog.generated.mjs'),
   `/* File generato da scripts/build.mjs: non modificarlo. */\nexport default ${JSON.stringify(catalog, null, 2)};\n`,
 );
-const SITE = 'https://www.xoffice.it';
-const NOT_INDEXED = ['carrello', 'checkout', 'ordine-confermato', 'prodotto', 'progetto'];
-const pages = fs.readdirSync(dist).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)).filter((p) => !NOT_INDEXED.includes(p));
+const pages = fs.readdirSync(dist).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)).filter((p) => !NOT_IN_SITEMAP.includes(p));
 const paths = [
-  ...pages.map((p) => (p === 'index' ? '/' : `/${p}`)),
+  ...pages.map(pagePath),
   ...products.map((p) => `/prodotto?id=${p.id}`),
   ...projects.map((p) => `/progetto?id=${p.id}`),
 ];

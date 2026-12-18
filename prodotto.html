@@ -25,7 +25,9 @@ if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search))
 <script>
 (function(){
   var X=XO,id=new URLSearchParams(location.search).get('id'),p=X.products.filter(function(x){return x.id===id})[0]||X.products[0],q=1;
-  document.title=p.name+' | Store | XOffice';
+  X.seo({title:p.name+' '+p.brand+' | Store | XOffice',description:p.desc,path:'prodotto?id='+p.id,image:p.imgs[0],
+    data:{'@type':'Product',name:p.name,description:p.desc,image:p.imgs,brand:{'@type':'Brand',name:p.brand},
+      offers:{'@type':'Offer',price:p.price,priceCurrency:'EUR',url:'https://www.xoffice.it/prodotto?id='+p.id}}});
   var h='<section class="prod"><div class="gal rv"><div class="th">'+p.imgs.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-current="'+(i===0)+'" aria-label="Foto '+(i+1)+'"><img src="'+s+'" alt=""></button>'}).join('')+'</div><div class="main" data-cursor="Zoom"><img id="mi" src="'+p.imgs[0]+'" alt="'+p.name+'"></div></div>';
   h+='<div class="info"><p class="crumb muted" style="font-size:13px"><a href="store.html" style="text-decoration:none">Store</a> / <a href="store.html?cat='+p.cat+'" style="text-decoration:none">'+p.catLabel+'</a></p><span class="tag">'+p.brand+'</span><h1 class="cond" data-split>'+p.name+' <span class="it">'+p.size+'</span></h1>';
   h+='<p class="price">'+X.eur(p.price)+' <small style="font:500 14px var(--body);color:var(--smoke)">IVA inclusa</small></p><p class="desc">'+p.desc+'</p>';

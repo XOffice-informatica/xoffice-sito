@@ -373,6 +373,29 @@
     { k: 'Impresa Rosa', t: 'Regione Lazio', d: 'Marchio “Impresa Rosa” della Regione Lazio, legato al progetto “XOFFICE IMPRESA ROSA 2025” e alla certificazione sulla parità di genere.', file: '', page: 'parita-di-genere.html' }
   ];
   X.certs = CERTS;
+
+  /* Metadati delle pagine che dipendono da ?id= (prodotto e progetto); per le altre li aggiunge scripts/seo.mjs. */
+  var SITE = 'https://www.xoffice.it/';
+  X.seo = function (o) {
+    var url = SITE + o.path, image = new URL(o.image, SITE).href;
+    function head(tag, key, name, attr, value) {
+      var el = $(tag + '[' + key + '="' + name + '"]', D.head);
+      if (!el) { el = D.createElement(tag); el.setAttribute(key, name); D.head.appendChild(el); }
+      el.setAttribute(attr, value);
+    }
+    D.title = o.title;
+    head('link', 'rel', 'canonical', 'href', url);
+    head('meta', 'name', 'description', 'content', o.description);
+    head('meta', 'property', 'og:title', 'content', o.title);
+    head('meta', 'property', 'og:description', 'content', o.description);
+    head('meta', 'property', 'og:url', 'content', url);
+    head('meta', 'property', 'og:image', 'content', image);
+    if (o.data) {
+      var s = D.createElement('script'); s.type = 'application/ld+json';
+      s.textContent = JSON.stringify(Object.assign({ '@context': 'https://schema.org', url: url }, o.data));
+      D.head.appendChild(s);
+    }
+  };
   var cm = D.createElement('div'); cm.className = 'cm'; cm.setAttribute('role', 'dialog'); cm.setAttribute('aria-modal', 'true'); cm.setAttribute('aria-label', 'Certificazioni');
   cm.innerHTML = '<div class="in"><div class="top"><span class="tag">Certificazioni XOffice</span><button type="button" data-cx>Chiudi</button></div><div class="tabs">' + CERTS.map(function (c, i) { return '<button type="button" data-ct="' + i + '">' + c.k + '</button>'; }).join('') + '</div><div data-cb></div></div>';
   D.body.appendChild(cm);
