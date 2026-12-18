@@ -10,46 +10,129 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home-v2.css">
 <script>/* Banner cookie iubenda (stessa configurazione del vecchio sito). In locale (file://) il consenso non viene ricordato, quindi si carica solo online, oppure aggiungendo ?cookie=1 all'indirizzo per provarlo. */
 if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search)) { var _s = document.createElement('script'); _s.src = 'https://embeds.iubenda.com/widgets/6ff2164c-e55e-41f3-b594-afacf58d7768.js'; document.head.appendChild(_s); }</script>
 </head>
-<body data-page="home">
+<body data-page="home" class="v2">
+
+<!-- Indice dei capitoli (desktop) -->
+<nav class="chapters" aria-label="Capitoli della home">
+  <a href="#c-visione" data-ch="c-visione"><i>01</i><span>Chi siamo</span></a>
+  <a href="#c-tempo" data-ch="c-tempo"><i>02</i><span>Dal 2007</span></a>
+  <a href="#c-plastico" data-ch="c-plastico"><i>03</i><span>532 progetti</span></a>
+  <a href="#c-numeri" data-ch="c-numeri"><i>04</i><span>I numeri</span></a>
+  <a href="#c-clienti" data-ch="c-clienti"><i>05</i><span>Chi ci ha scelto</span></a>
+  <a href="#c-storie" data-ch="c-storie"><i>06</i><span>Storie</span></a>
+  <a href="#metodo" data-ch="metodo"><i>07</i><span>Metodo</span></a>
+</nav>
+
 <main id="top">
 
-<section class="hero" aria-labelledby="h-hero">
-  <div class="frame">
-    <div class="media" data-par="-0.12"><video autoplay muted loop playsinline preload="metadata" poster="img/xo-hero.jpg" aria-hidden="true">
-      <source src="https://cdn.prod.website-files.com/6a0c05f90da6def503ea5c31%2F6a17052acfcb6c4d6d9b2b5b_Video%20presentazione%20XOffice%20sito%20%281%29_webm.webm" type="video/webm">
-      <source src="https://cdn.prod.website-files.com/6a0c05f90da6def503ea5c31%2F6a17052acfcb6c4d6d9b2b5b_Video%20presentazione%20XOffice%20sito%20%281%29_mp4.mp4" type="video/mp4">
-    </video></div>
-    <a class="scroll-hint" href="#intro" aria-label="Scorri"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">Scorri · Scopri · Progetta · </textPath></text></svg><i>↓</i></a>
-    <div class="in">
-      <span class="tag rv">Design · Arredo ufficio · Contract</span>
-      <h1 id="h-hero" class="cond" data-split>Spazi di lavoro <span class="it">ad alto valore funzionale.</span></h1>
-      <div class="hero-row">
-        <p class="rv">Progettiamo sedi, uffici e ambienti contract. L'innovazione è il nostro standard, l'eccellenza la nostra abitudine, la sostenibilità il cuore della nostra visione.</p>
+<!-- 00 · HERO: il video si stacca dai bordi e diventa una cornice -->
+<section class="v-hero" data-scene="hero" aria-labelledby="h-hero">
+  <div class="stick">
+    <div class="frame">
+      <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="img/xo-hero.jpg" aria-hidden="true">
+        <source src="https://cdn.prod.website-files.com/6a0c05f90da6def503ea5c31%2F6a17052acfcb6c4d6d9b2b5b_Video%20presentazione%20XOffice%20sito%20%281%29_webm.webm" type="video/webm">
+        <source src="https://cdn.prod.website-files.com/6a0c05f90da6def503ea5c31%2F6a17052acfcb6c4d6d9b2b5b_Video%20presentazione%20XOffice%20sito%20%281%29_mp4.mp4" type="video/mp4">
+      </video></div>
+      <div class="in">
+        <span class="tag rv">Design · Arredo ufficio · Contract · dal 2007</span>
+        <h1 id="h-hero" class="cond" data-split>Spazi di lavoro <span class="it">ad alto valore funzionale.</span></h1>
+        <div class="hero-row">
+          <p class="rv">Progettiamo sedi, uffici e ambienti contract. L'innovazione è il nostro standard, l'eccellenza la nostra abitudine, la sostenibilità il cuore della nostra visione.</p>
+          <a class="hint rv" href="#c-visione" data-cursor="Scorri"><span>Scorri la nostra storia</span><i aria-hidden="true">↓</i></a>
+        </div>
+      </div>
+    </div>
+    <p class="hero-out cond" aria-hidden="true">Questa è la storia <span class="it">di XOffice.</span></p>
+  </div>
+</section>
+
+<!-- 01 · VISIONE: il manifesto si accende parola per parola -->
+<section class="v-man" id="c-visione" data-scene="manifesto" aria-label="Chi siamo">
+  <div class="stick">
+    <div class="wrap">
+      <span class="kicker"><b>01</b> Chi siamo</span>
+      <p class="man" data-words>Progettiamo e realizziamo spazi di lavoro <span class="chip" style="background-image:url('img/pr-palombini.jpg')"></span> <em>eleganti,</em> su misura e chiavi in mano. Per maison del lusso <span class="chip" style="background-image:url('https://cdn.prod.website-files.com/6a1853452d2385822d4c030f/6a1853452d2385822d4c035e_DiorParigi%2024.jpg')"></span> grandi aziende, aeroporti <span class="chip" style="background-image:url('img/pr-adr.jpg')"></span> e <em>istituzioni.</em></p>
+      <div class="man-foot">
+        <p>XOffice è una realtà italiana specializzata in <strong>arredo ufficio, interior design e contract</strong>. Progettiamo, forniamo e realizziamo ambienti di lavoro pubblici e privati, in Italia e all'estero.</p>
+        <span class="man-sig">Michelangiolo Bernabei &amp; Jennifer Kler <em>founder, Roma 2007</em></span>
       </div>
     </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track">
-  <span>Workplace</span><span>Sedi direzionali</span><span>Contract</span><span>Interior design</span><span>Retail &amp; luxury</span><span>Spazi pubblici</span><span>Chiavi in mano</span><span>Design d'autore</span>
-  <span>Workplace</span><span>Sedi direzionali</span><span>Contract</span><span>Interior design</span><span>Retail &amp; luxury</span><span>Spazi pubblici</span><span>Chiavi in mano</span><span>Design d'autore</span>
-</div></div>
+<!-- 02 · TEMPO: contatore degli anni a rullo, tappe e immagini -->
+<section class="v-time" id="c-tempo" data-scene="time" aria-labelledby="h-time">
+  <div class="stick">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="wrap top">
+      <span class="kicker"><b>02</b> Dal 2007</span>
+      <h2 id="h-time" class="sr">Una storia in tappe, dal 2007 a oggi</h2>
+      <span class="since" aria-hidden="true"><b data-since>0</b> anni di progetti</span>
+    </div>
+    <div class="year" aria-hidden="true" data-odo></div>
+    <div class="wrap bottom">
+      <div class="ms" data-ms aria-live="polite"></div>
+      <ol class="yrail" data-rail aria-hidden="true"></ol>
+    </div>
+  </div>
+</section>
 
-<section class="sec intro" id="intro" aria-label="Chi siamo">
-  <div class="wrap">
-    <span class="tag rv">XOffice · dal 2007</span>
-    <p class="big rv" style="margin-top:22px">Trasformiamo progetti in <span class="chip" style="background-image:url('https://cdn.prod.website-files.com/6a1853452d2385822d4c030f/6a1853452d2385822d4c035e_DiorParigi%2024.jpg')"></span> <span class="it">capolavori</span> di eleganza e spazi in <span class="chip" style="background-image:url('img/pr-palombini.jpg')"></span> opere d'arte <span class="it">funzionali.</span></p>
-    <div class="row">
-      <p class="rv">XOffice è una realtà italiana specializzata in <strong>arredo ufficio, interior design e contract</strong>. Progettiamo, forniamo e realizziamo ambienti di lavoro pubblici e privati, anche a livello internazionale, con soluzioni <em>tailor made</em> che integrano sostenibilità, creatività, tecnologia e versatilità.</p>
-      <div class="stats rv">
-        <div><b data-count="20" data-pre="~">~20</b><span>anni di progetti su misura</span></div>
-        <div><b data-count="532">532</b><span>progetti realizzati</span></div>
-        <div><b data-count="500">500</b><span>mq di XO Hub a Roma</span></div>
+<!-- 03 · PLASTICO 3D: 532 volumi, uno per ogni progetto realizzato -->
+<section class="v-city" id="c-plastico" data-scene="city" aria-labelledby="h-city">
+  <div class="stick">
+    <canvas class="gl" aria-hidden="true"></canvas>
+    <div class="labels" data-labels aria-hidden="true"></div>
+    <div class="wrap hud">
+      <span class="kicker"><b>03</b> 532 progetti</span>
+      <div class="count"><b data-city-count>0</b><span class="it">progetti realizzati</span></div>
+      <h2 id="h-city" class="sr">532 progetti realizzati, rappresentati come un plastico architettonico</h2>
+      <div class="caps">
+        <p class="cap" data-cap="0">Ogni blocco <em>è un progetto realizzato.</em></p>
+        <p class="cap" data-cap="1">Dal piccolo ufficio <em>alla sede direzionale.</em></p>
+        <p class="cap" data-cap="2">Messi insieme <em>sarebbero una città.</em></p>
       </div>
     </div>
+    <div class="fallback" hidden><b class="cond">532</b><span class="it">progetti realizzati</span></div>
+  </div>
+</section>
+
+<!-- 04 · NUMERI: cifre a tutto schermo -->
+<section class="v-num" id="c-numeri" data-scene="numbers" aria-labelledby="h-num">
+  <div class="stick">
+    <div class="wrap top"><span class="kicker"><b>04</b> I numeri</span><h2 id="h-num" class="sr">XOffice in numeri</h2><span class="idx" data-num-idx>01 / 03</span></div>
+    <div class="slides">
+      <div class="slide"><b class="cond" data-to="35" data-pre="+">35</b><p><span class="it">anni di esperienza</span> È il percorso del nostro fondatore e CEO nell'interior design e nella progettazione degli spazi di lavoro.</p></div>
+      <div class="slide"><b class="cond" data-to="500" data-suf="mq">500</b><p><span class="it">di sede a Roma</span> XO Hub, il nostro jungle office: open space, lounge, sale meeting e aule training immersi nel verde.</p></div>
+      <div class="slide"><b class="cond" data-to="12">12</b><p><span class="it">marchi partner</span> I grandi nomi del design internazionale con cui arrediamo i nostri progetti: da Vitra a Moroso, da Unifor a MDF Italia.</p></div>
+      
+    </div>
+    <div class="wrap"><div class="nbar" aria-hidden="true"><i></i></div></div>
+  </div>
+</section>
+
+<!-- 05 · CLIENTI: nomi che scorrono con lo scroll -->
+<section class="v-cli" id="c-clienti" aria-labelledby="h-cli">
+  <div class="wrap head">
+    <span class="kicker"><b>05</b> Chi ci ha scelto</span>
+    <h2 id="h-cli" class="cond h2" data-split>Maison, istituzioni, <span class="it">grandi aziende.</span></h2>
+  </div>
+  <div class="rows" data-rows aria-label="Alcuni clienti di XOffice"></div>
+  <div class="wrap"><p class="cli-note rv">Alcuni dei nomi per cui abbiamo progettato, fornito o realizzato spazi. <a href="progetti.html">Vedi l'archivio completo →</a></p></div>
+</section>
+
+<!-- 06 · STORIE: progetti impilati a tutto schermo -->
+<section class="v-stack" id="c-storie" aria-labelledby="h-prj">
+  <div class="wrap head">
+    <span class="kicker"><b>06</b> Storie di successo</span>
+    <h2 id="h-prj" class="cond h2" data-split>Alcuni progetti <span class="it">da vicino.</span></h2>
+  </div>
+  <div class="cards" data-cards></div>
+  <div class="wrap more">
+    <a class="morelink" href="progetti.html" data-cursor="Archivio"><span class="cond">+<b data-count="525">525</b></span><span class="it">altri progetti realizzati. Scopri l'archivio</span><span class="go" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -86,19 +169,10 @@ if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search))
   <div class="wrap"><p class="close" data-split>Il progetto è il punto di partenza, il traguardo è la vostra soddisfazione.</p></div>
 </section>
 
-<section class="sec" id="progetti" aria-labelledby="h-prj">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><span class="tag rv">Progetti in evidenza</span><h2 id="h-prj" class="cond h2" style="margin-top:16px" data-split>Storie <span class="it">di successo.</span></h2></div>
-      <div class="rv" style="display:grid;gap:14px;justify-items:start;max-width:36ch"><p class="muted">Sette progetti scelti tra gli oltre 500 realizzati. Nella pagina Progetti trovi anche l'archivio, da ENEL a Palazzo Chigi.</p><a class="pill pill--ghost" href="progetti.html" data-mag>Tutti i progetti <span class="ar">→</span></a></div>
-    </div>
-    <div class="plist" id="plist"></div>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="h-co">
-  <div class="frame clip">
-    <div class="media" data-par="0.1"><video autoplay muted loop playsinline preload="metadata" poster="img/xo-company.jpg" aria-hidden="true">
+<!-- Video aziendale che si apre con lo scroll -->
+<section class="v-band" data-scene="band" aria-labelledby="h-co">
+  <div class="frame">
+    <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="img/xo-company.jpg" aria-hidden="true">
       <source src="https://cdn.prod.website-files.com/6a1853452d2385822d4c030f%2F6a185bde5f82cad90b827f34_Video%20XO%20Company_webm.webm" type="video/webm">
       <source src="https://cdn.prod.website-files.com/6a1853452d2385822d4c030f%2F6a185bde5f82cad90b827f34_Video%20XO%20Company_mp4.mp4" type="video/mp4">
     </video></div>
@@ -180,18 +254,18 @@ if (/^https?:$/.test(location.protocol) || /[?&]cookie=1/.test(location.search))
     </form>
   </div>
 </section>
-
 </main>
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
 <script>
 (function(){
-  var X=XO,l=document.getElementById('plist');
-  l.innerHTML=X.projects.map(function(p){return '<a class="prow rv" href="progetto.html?id='+p.id+'" data-img="'+p.img+'" data-cursor="Apri"><span class="n">'+p.n+'</span><h3>'+p.name+' <span class="it">'+p.sub+'</span></h3><span class="m">'+p.sector+'</span><span class="m">'+p.place+(p.year?' · '+p.year:'')+'</span><span class="go" aria-hidden="true">→</span></a>'}).join('');
-  X.floatList(l);
+  var X=XO;
   document.getElementById('home-products').innerHTML=X.products.map(X.productCard).join('');
 })();
 </script>
 <script>XO.start();</script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/home-v2.js"></script>
 </body>
 </html>

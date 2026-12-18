@@ -13,7 +13,7 @@
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--body);font-stretch:100%;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bone);color:var(--ink);font-family:var(--body);font-stretch:100%;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 img,video{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
@@ -188,6 +188,19 @@ html.no-js .clip{clip-path:none}
 .phase .ph img{width:100%;height:100%;object-fit:cover}
 .bar{margin-inline:var(--gl) var(--gr);height:2px;background:var(--line-d);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--paper)}
+/* Sezione orizzontale impilata (telefono/tablet touch): la classe è decisa da app.js */
+.hs-off .hs{height:auto!important}.hs-off .hs .stick{position:static;height:auto;overflow:visible;padding-top:40px}
+.hs-off .hs .rail{flex-direction:column;padding-inline:var(--gl) var(--gr);transform:none!important}
+.hs-off .phase{flex:none;height:auto;grid-template-columns:1fr}
+.hs-off .phase .ph{aspect-ratio:4/3;order:-1}
+.hs-off .bar{display:none}
+@media (max-width:700px){
+  .hs{height:auto!important}.hs .stick{position:static;height:auto;overflow:visible;padding-top:40px}
+  .hs .rail{flex-direction:column;padding-inline:var(--gl) var(--gr);transform:none!important}
+  .phase{flex:none;height:auto;grid-template-columns:1fr}
+  .phase .ph{aspect-ratio:4/3;order:-1}
+  .bar{display:none}
+}
 .method .close{padding-block:clamp(40px,6vw,80px) clamp(70px,9vw,120px);font-family:var(--serif);font-style:italic;font-size:clamp(30px,3.6vw,54px);line-height:1.08;max-width:24ch}
 
 /* Progetti: lista con anteprima che segue il cursore */
@@ -353,9 +366,9 @@ form.f{display:grid;gap:16px;min-width:0;align-content:start}
 /* Certificazioni cliccabili */
 .cert-map{position:relative;display:inline-block}
 .cert-map img{display:block}
-.cert-map button{position:absolute;top:0;bottom:0;width:25%;border:0;background:transparent;border-radius:12px;cursor:pointer;transition:background .25s}
+.cert-map button{position:absolute;top:0;bottom:0;width:20%;border:0;background:transparent;border-radius:12px;cursor:pointer;transition:background .25s}
 .cert-map button:hover,.cert-map button:focus-visible{background:rgba(22,19,15,.06)}
-.cert-map button:nth-child(2){left:0}.cert-map button:nth-child(3){left:25%}.cert-map button:nth-child(4){left:50%}.cert-map button:nth-child(5){left:75%}
+.cert-map button:nth-child(2){left:0}.cert-map button:nth-child(3){left:20%}.cert-map button:nth-child(4){left:40%}.cert-map button:nth-child(5){left:60%}.cert-map button:nth-child(6){left:80%}
 .cm{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:16px;background:rgba(22,19,15,.6);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .cm.is-open{opacity:1;visibility:visible}
 .cm .in{background:var(--paper);border-radius:var(--r);width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:clamp(20px,3vw,36px);display:grid;gap:18px;transform:translateY(20px);transition:transform .5s var(--ease)}
@@ -415,7 +428,7 @@ form.f{display:grid;gap:16px;min-width:0;align-content:start}
 
 /* Certificazioni */
 .certs{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;background:#fff;border-radius:var(--r);padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,32px)}
-.certs img{height:clamp(56px,6vw,82px);width:auto}
+.certs img{height:clamp(64px,7.4vw,112px);width:auto;max-width:100%;object-fit:contain}
 .certs .ct{display:grid;gap:6px;max-width:46ch}
 .certs .ct b{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .certs .ct span{font-size:14px;color:var(--smoke)}
@@ -581,11 +594,6 @@ footer.ft{padding:clamp(56px,7vw,90px) 0 0;overflow:hidden}
 }
 @media (max-width:900px){
   .intro .row,.band .in,.cta .box,.founders,.pj-body,.prod,.co,.legaltxt{grid-template-columns:1fr}
-  .hs{height:auto!important}.hs .stick{position:static;height:auto;overflow:visible;padding-top:40px}
-  .hs .rail{flex-direction:column;padding-inline:var(--gl) var(--gr);transform:none!important}
-  .phase{flex:none;height:auto;grid-template-columns:1fr}
-  .phase .ph{aspect-ratio:4/3;order:-1}
-  .bar{display:none}
   .bento{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(180px,44vw,280px)}
   .b1{grid-column:span 2;grid-row:span 1}.b2,.b5{grid-column:span 1}
   .pgrid{grid-template-columns:1fr 1fr}
@@ -628,8 +636,6 @@ footer.ft{padding:clamp(56px,7vw,90px) 0 0;overflow:hidden}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv,.split .w>i{opacity:1!important;transform:none!important}
   .clip{clip-path:none!important}
-  .hs{height:auto!important}.hs .stick{position:static;height:auto}
-  .hs .rail{flex-wrap:wrap;transform:none!important}
   .curtain{display:none}
 }
 
@@ -770,3 +776,10 @@ html.has-cur .qopts label,html.has-cur .qopts input{cursor:none}
 .jobs-teaser:hover .jd{color:var(--mute)}
 .jobs-teaser:hover .go{transform:rotate(-45deg)}
 @media (max-width:560px){.jobs-teaser{grid-template-columns:1fr;grid-template-areas:"tag" "t" "d" "go"}}
+/* Schermi bassi (portatili Windows con zoom 125-150%): la sezione bloccata deve stare tutta nello schermo */
+@media (max-height:700px) and (min-width:701px){
+  .method .head p{display:none}
+  .phase .n{font-size:clamp(56px,11vh,110px)}
+  .phase .txt{gap:10px;padding:clamp(18px,2.4vw,30px)}
+  .phase li{padding:5px 10px;font-size:12px}
+}
