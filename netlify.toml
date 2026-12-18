@@ -8,3 +8,79 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Indirizzi del vecchio sito Webflow: portano alle pagine corrispondenti, sempre su www.xoffice.it.
+[[redirects]]
+  from = "/nuovi-arrivi"
+  to = "/store?vista=nuovi"
+  status = 301
+
+[[redirects]]
+  from = "/prenota-una-consulenza"
+  to = "/contatti"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy"
+  status = 301
+
+[[redirects]]
+  from = "/termini-condizioni"
+  to = "/termini"
+  status = 301
+
+[[redirects]]
+  from = "/cookie-policy"
+  to = "/cookie"
+  status = 301
+
+[[redirects]]
+  from = "/politica-parita-di-genere"
+  to = "/parita-di-genere"
+  status = 301
+
+[[redirects]]
+  from = "/paypal-checkout"
+  to = "/checkout"
+  status = 301
+
+[[redirects]]
+  from = "/order-confirmation"
+  to = "/store"
+  status = 301
+
+[[redirects]]
+  from = "/info/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/category/librerie"
+  to = "/store?cat=librerie"
+  status = 301
+
+[[redirects]]
+  from = "/category/sedie"
+  to = "/store?cat=sedute"
+  status = 301
+
+[[redirects]]
+  from = "/category/tavoli"
+  to = "/store?cat=tavoli"
+  status = 301
+
+[[redirects]]
+  from = "/product/duded"
+  to = "/prodotto?id=duded"
+  status = 301
+
+[[redirects]]
+  from = "/product/nvl-tavolo-250x130-cm---x131-pietra-ricostruita-bianco-calce"
+  to = "/prodotto?id=nvl"
+  status = 301
+
+[[redirects]]
+  from = "/product/random-2c---3c-libreria"
+  to = "/prodotto?id=random"
+  status = 301

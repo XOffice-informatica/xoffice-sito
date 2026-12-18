@@ -80,7 +80,7 @@
     '<div><h4>XOffice</h4><ul><li><a href="about.html">About</a></li><li><a href="progetti.html">Progetti</a></li><li><a href="index.html#metodo">Metodo</a></li><li><a href="contatti.html">Contatti</a></li>' + (X.careers ? '<li><a href="lavora-con-noi.html">Lavora con noi</a></li>' : '') + '</ul></div>' +
     '<div><h4>Store</h4><ul><li><a href="store.html">Store</a></li><li><a href="store.html?vista=nuovi">Nuovi arrivi</a></li><li><a href="spedizioni.html">Spedizioni</a></li><li><a href="resi.html">Resi</a></li></ul></div>' +
     '<div><h4>Contatti</h4><ul><li><a href="tel:+390650780120">+39 06 5078 0120</a></li><li><a href="mailto:info@xoffice.it">info@xoffice.it</a></li><li><a href="mailto:commerciale@xoffice.it">commerciale@xoffice.it</a></li><li>Via Baldovinetti 101, 00142 Roma</li></ul></div>' +
-    '</div><div class="certs"><div class="ct"><b>Certificazioni</b><span>OHSAS 18001, ISO 14001:2015, ISO 9001:2015 e certificazione sulla parità di genere. Clicca su un marchio per aprire la certificazione.</span></div><div class="cert-map"><img loading="lazy" src="img/certificazioni.png" alt="Certificazioni OHSAS 18001, ISO 14001:2015, ISO 9001:2015 e parità di genere UNI/PdR 125:2022"><button type="button" data-cert="0" data-cursor="Apri" aria-label="Apri la certificazione OHSAS 18001"></button><button type="button" data-cert="1" data-cursor="Apri" aria-label="Apri la certificazione ISO 14001:2015"></button><button type="button" data-cert="2" data-cursor="Apri" aria-label="Apri la certificazione ISO 9001:2015"></button><button type="button" data-cert="3" data-cursor="Apri" aria-label="Apri la certificazione parità di genere UNI/PdR 125:2022"></button></div></div>' +
+    '</div><div class="certs"><div class="ct"><b>Certificazioni</b><span>ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, parità di genere UNI/PdR 125:2022 e marchio Impresa Rosa Regione Lazio. Clicca su un marchio per aprire la certificazione.</span></div><div class="cert-map"><img loading="lazy" src="img/certificazioni-2026.png" alt="Certificazioni ISO 9001:2015, ISO 14001:2015, ISO 45001:2018, parità di genere UNI/PdR 125:2022 e marchio Impresa Rosa Regione Lazio"><button type="button" data-cert="0" data-cursor="Apri" aria-label="Apri la certificazione ISO 9001:2015"></button><button type="button" data-cert="1" data-cursor="Apri" aria-label="Apri la certificazione ISO 14001:2015"></button><button type="button" data-cert="2" data-cursor="Apri" aria-label="Apri la certificazione ISO 45001:2018"></button><button type="button" data-cert="3" data-cursor="Apri" aria-label="Apri la certificazione parità di genere UNI/PdR 125:2022"></button><button type="button" data-cert="4" data-cursor="Apri" aria-label="Apri il marchio Impresa Rosa Regione Lazio"></button></div></div>' +
     '<p class="giant" aria-hidden="true">' + 'XOFFICE.'.split('').map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</p>' +
     '<div class="legal"><p class="co-data">© 2026 X&nbsp;Office&nbsp;S.r.l. · Via A. Baldovinetti 101, 00142 Roma · P.IVA&nbsp;IT10183221000 · C.F.&nbsp;10183221000 · REA&nbsp;RM&#8209;1215337 · Capitale sociale&nbsp;€&nbsp;50.000 · PEC&nbsp;<a href="mailto:xoffice@legalmail.it">xoffice@legalmail.it</a></p><nav aria-label="Note legali"><a href="parita-di-genere.html">Politica parità di genere</a><a href="termini.html">Termini e condizioni</a><a href="privacy.html">Privacy Policy</a><a href="cookie.html">Cookie Policy</a><a href="#" class="iubenda-cs-preferences-link">Le tue preferenze relative alla privacy</a><a href="#" class="iubenda-cs-uspr-link">Notice at Collection</a></nav></div></div>';
   D.body.appendChild(ft);
@@ -282,6 +282,12 @@
 
   /* ---------- Scroll: parallasse, strisce, fasi orizzontali, barra ---------- */
   var tracks = $$('.track'), vel = 0, lastS = scrollY, off = tracks.map(function () { return 0; });
+  /* Sezione orizzontale: bloccata su desktop (mouse/touchpad, Mac e Windows), impilata su telefono e tablet touch */
+  var hsMq = [matchMedia('(max-width:700px)'), matchMedia('(max-width:900px) and (pointer:coarse)')];
+  function hsOff() { return reduce || hsMq[0].matches || hsMq[1].matches; }
+  function hsSync() { D.documentElement.classList.toggle('hs-off', hsOff()); $$('.hs').forEach(function (h) { h._max = null; }); }
+  hsSync(); addEventListener('resize', hsSync); addEventListener('load', hsSync);
+  if (D.fonts) D.fonts.ready.then(hsSync); /* i font cambiano le larghezze */
   function frame() {
     var y = scrollY, dy = y - lastS; lastS = y;
     vel += (dy - vel) * 0.1;
@@ -303,11 +309,19 @@
     }
     $$('.hs').forEach(function (hs) {
       var rail = $('.rail', hs), bar = $('.bar i', hs);
-      if (matchMedia('(max-width:900px)').matches || reduce) { rail.style.transform = ''; return; }
-      var r = hs.getBoundingClientRect(), tot = hs.offsetHeight - innerHeight;
-      var p = Math.min(1, Math.max(0, -r.top / tot));
-      var last = rail.lastElementChild, max = last.offsetLeft + last.offsetWidth - (rail.clientWidth - parseFloat(getComputedStyle(rail).paddingLeft));
-      rail.style.transform = 'translate3d(' + (-p * Math.max(0, max)) + 'px,0,0)';
+      if (hsOff()) { rail.style.transform = ''; hs._x = 0; return; }
+      if (hs._max == null || hs._w !== innerWidth) {
+        var last = rail.lastElementChild;
+        hs._max = Math.max(0, last.offsetLeft + last.offsetWidth - (rail.clientWidth - parseFloat(getComputedStyle(rail).paddingLeft)));
+        hs._w = innerWidth;
+      }
+      var r = hs.getBoundingClientRect(), tot = Math.max(1, hs.offsetHeight - innerHeight);
+      var p = Math.min(1, Math.max(0, -r.top / tot)), target = -p * hs._max;
+      // Ammorbidisce gli scatti della rotellina (Windows): segue lo scroll senza saltare
+      var x = hs._x == null || reduce ? target : hs._x + (target - hs._x) * 0.22;
+      if (Math.abs(target - x) < 0.5) x = target;
+      hs._x = x;
+      rail.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
       if (bar) bar.style.width = (p * 100) + '%';
     });
     requestAnimationFrame(frame);
@@ -352,10 +366,11 @@
 
   /* certificazioni */
   var CERTS = [
-    { k: 'OHSAS 18001', t: 'Salute e sicurezza', d: 'Sistema di gestione per la salute e la sicurezza nei luoghi di lavoro.', file: '' },
-    { k: 'ISO 14001:2015', t: 'Ambiente', d: 'Sistema di gestione ambientale: controllo e riduzione dell\u2019impatto delle attività sull\u2019ambiente.', file: '' },
     { k: 'ISO 9001:2015', t: 'Qualità', d: 'Sistema di gestione per la qualità: processi documentati e miglioramento continuo, dal brief alla consegna.', file: '' },
-    { k: 'UNI/PdR 125:2022', t: 'Parità di genere', d: 'Sistema di gestione per la parità di genere. Certificato n. 4200_26_PDG del 03/09/2026, emesso da Amtivo Italia S.r.l.; marchio “Impresa Rosa Regione Lazio”.', file: '', page: 'parita-di-genere.html' }
+    { k: 'ISO 14001:2015', t: 'Ambiente', d: 'Sistema di gestione ambientale: controllo e riduzione dell\u2019impatto delle attività sull\u2019ambiente.', file: '' },
+    { k: 'ISO 45001:2018', t: 'Salute e sicurezza', d: 'Sistema di gestione per la salute e la sicurezza nei luoghi di lavoro (lo standard che sostituisce OHSAS 18001).', file: '' },
+    { k: 'UNI/PdR 125:2022', t: 'Parità di genere', d: 'Sistema di gestione per la parità di genere. Certificato n. 4200_26_PDG del 03/09/2026, emesso da Amtivo Italia S.r.l.', file: '', page: 'parita-di-genere.html' },
+    { k: 'Impresa Rosa', t: 'Regione Lazio', d: 'Marchio “Impresa Rosa” della Regione Lazio, legato al progetto “XOFFICE IMPRESA ROSA 2025” e alla certificazione sulla parità di genere.', file: '', page: 'parita-di-genere.html' }
   ];
   X.certs = CERTS;
   var cm = D.createElement('div'); cm.className = 'cm'; cm.setAttribute('role', 'dialog'); cm.setAttribute('aria-modal', 'true'); cm.setAttribute('aria-label', 'Certificazioni');
